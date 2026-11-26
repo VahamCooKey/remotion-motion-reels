@@ -1,0 +1,15 @@
+{
+  "name": "remotion-motion-reels",
+  "version": "1.0.0",
+  "private": true,
+  "description": "Two motion-graphics reels written as code in Remotion, with a shared scene kit.",
+  "license": "MIT",
+  "workspaces": ["packages/*", "reels/*"],
+  "scripts": {
+    "typecheck": "npm run typecheck --workspaces --if-present"
+  },
+  "devDependencies": {
+    "@types/react": "19.2.7",
+    "typescript": "5.9.3"
+  }
+}

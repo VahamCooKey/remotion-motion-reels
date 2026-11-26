@@ -1,0 +1,111 @@
+{
+  "$name": "Creative & Design reels",
+  "$version": "1.0.0",
+  "$shipped": "ArtCraft reel, Instagram + YouTube Shorts, scheduled 2026-10-13 (template: templates/creative-design-reel)",
+  "$description": "Tokens for 1080x1920 30 fps kinetic reels on the @ganeshinmotion Creative & Design channel. Values here are the ones that shipped; the creative-design kit (packages/remotion-kit/src/creative-design) reads them. Supersedes the older draft ember.tokens.json.",
+
+  "color": {
+    "black": "#010101",
+    "orange": "#ff5b1f",
+    "amber": "#ff9a3d",
+    "cream": "#fff4e8",
+    "dim": "#fff4e8a8",
+    "panel": "#0d0a09",
+    "line": "#3a2418",
+    "accentText": ["#ffe0c2", "#ff8a3d", "#ff4d14"],
+    "accentTextStops": [0, 48, 100],
+    "ui": { "line": "#ff9a5c38", "ink": "#ffd2b08c", "hot": "#ff7a2e" },
+    "cardCream": "#f6ece1",
+    "cardInk": "#1c120c",
+    "watermark": "#fff4ebcf",
+    "$rules": "Background stays near-black; orange is light, not fill. Only one accent (gradient) word per headline. No purple/blue UI except real product logos."
+  },
+
+  "type": {
+    "family": "Inter",
+    "weights": { "headline": 800, "light": 300, "ui": 600, "body": 500 },
+    "tracking": { "headline": "-0.045em", "display": "-0.05em", "price": "-0.06em" },
+    "lineHeight": 0.98,
+    "size": { "display": 400, "price": 360, "hero": 176, "appName": 150, "headline": 128, "headlineSmall": 104, "lead": 120, "kicker": 68, "subline": 60, "pill": 40, "uiLabel": 32, "watermark": 25 },
+    "headlineTop": 250,
+    "accentDescenderPad": "0.16em",
+    "$rules": "Headlines 120-230 px, text under 40 px only for watermark and dimmed UI chrome. No em or en dashes on screen. Use HTML text, never SVG <text> (it jitters in parallel renders)."
+  },
+
+  "motion": {
+    "fps": 30,
+    "voLead": 3,
+    "easing": {
+      "out": [0.16, 1, 0.3, 1],
+      "inOut": [0.65, 0, 0.35, 1],
+      "whip": [0.8, 0, 0.2, 1],
+      "pushIn": [0.7, 0, 0.84, 0]
+    },
+    "spring": {
+      "mass": 0.7,
+      "default": { "damping": 13, "stiffness": 170 },
+      "word": { "damping": 16, "stiffness": 150 },
+      "pill": { "damping": 12, "stiffness": 200 },
+      "slam": { "damping": 11, "stiffness": 190 },
+      "stamp": { "damping": 9, "stiffness": 260 },
+      "cardDrop": { "damping": 15, "stiffness": 110 },
+      "cardSlide": { "damping": 14, "stiffness": 230 }
+    },
+    "words": { "riseEm": 0.45, "blur": 14, "exitFrames": 9, "exitDistance": 120 },
+    "shot": { "dur": 10, "rise": 260, "zoomIn": 0.35, "zoomOut": 0.25, "blur": 12, "irisMaxPct": 80 },
+    "focusPull": { "inFrames": 7, "outFrames": 6, "blur": 7, "brightness": 0.22, "scale": 0.025 },
+    "shake": { "frames": 12, "amplitude": 26 },
+    "whipPan": { "halfFrames": 7, "maxBlur": 70, "blurPerPx": 0.4 },
+    "offFrame": { "cardDrop": -1500, "cardSlide": -1150 },
+    "$rules": "Every scene enters with a camera move, iris or mask, never a wipe. Elements start fully outside the frame and stay hidden until they move. No holds over about 1 s without secondary motion. Words land on their VO word frame: frame = voLead + seconds * fps."
+  },
+
+  "fx": {
+    "grain": { "opacity": 0.07, "blend": "overlay", "baseFrequency": 0.85, "octaves": 2, "reseedEvery": 4 },
+    "lens": { "strength": 24, "mapRadius": 0.8, "mapPower": 1.5, "map": "lib/creative-design/fx/lens-map.png" },
+    "vignette": "radial-gradient(ellipse 80% 70% at 50% 48%, transparent 55%, #000000b0 100%), linear-gradient(0deg, #b3260c40 0%, transparent 18%)",
+    "halo": { "bloomSize": 3.8, "bloomAlpha": 0.4, "breathe": 0.025, "flashFrames": 14 },
+    "field": { "dotPitch": 34, "gridPitch": 120, "shapes": 30, "shapeOpacity": [0.12, 0.4], "cornerMask": "42% 20%", "bandMask": [13, 85] },
+    "depthIcon": { "opacity": 0.75, "blur": [8, 14] },
+    "$rules": "Background elements live at the edges, corners, top and bottom bands, never the centre. Chromatic aberration in the corners only. No diagonal light streaks, no glassmorphism."
+  },
+
+  "layout": {
+    "frame": [1080, 1920],
+    "margin": 72,
+    "watermark": { "left": 76, "bottom": 145, "gap": 14 },
+    "heroZone": [560, 1560],
+    "chromeOpacity": { "default": 0.62, "busyScene": 0.45 }
+  },
+
+  "cursor": {
+    "scale": 1.7,
+    "pressScale": 1.5,
+    "penMultiplier": 1.35,
+    "clickRingFrames": 12,
+    "fill": "#0b0705",
+    "outline": "#fff4e8",
+    "$rules": "Cursor appears only when it does a job, and looks like the real app tool: Pen Tool for vectors, lasso for selections, arrow for clicks and drags."
+  },
+
+  "sound": {
+    "library": "assets/sfx (manifest.json has peak frames)",
+    "align": "Start each cue peakFrame frames before the hit so the loudest frame lands on it. metallic and scan peak at +46 and are used as swells that start on the action.",
+    "voice": { "startFrame": 3 },
+    "music": { "level": 0.3, "dip": 0.5, "fadeOutFrames": 20 },
+    "cue": {
+      "lens-focus": { "level": 0.0625, "peak": 24, "trim": 18, "use": "every cut, lock click on the cut frame" },
+      "shutter": { "level": 0.11, "peak": 9, "use": "chapter changes only" },
+      "riser": { "level": 0.07, "peak": 115, "use": "one build into the first big push" },
+      "thump": { "level": [0.25, 0.3], "peak": 2, "use": "headline or icon slam" },
+      "stamp": { "level": [0.4, 0.45], "peak": 1, "use": "stamp on the honest/no beat" },
+      "click": { "level": [0.14, 0.3], "peak": 3, "use": "real cursor clicks only" },
+      "key": { "level": [0.3, 0.35], "peak": [0, 2], "use": "keycap presses" },
+      "tick-1": { "level": 0.06, "peak": 5, "use": "price or counter roll, every 3 frames" },
+      "success": { "level": 0.25, "peak": 0, "use": "payoff landing" },
+      "scan": { "level": [0.15, 0.22], "use": "selection trace, strike-through" },
+      "metallic": { "level": 0.22, "use": "anticipation after the hook" }
+    },
+    "$rules": "No whooshes. Sound only on visible events. Quieter than first instinct."
+  }
+}

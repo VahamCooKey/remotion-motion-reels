@@ -1,0 +1,9 @@
+node_modules
+out
+.env
+# Licensed audio and third-party icons: supplied locally, never committed
+reels/*/public/*.mp3
+reels/*/public/*.wav
+reels/*/public/sfx/
+reels/*/public/audio/
+reels/artcraft/public/lib/creative-design/brands/*.svg

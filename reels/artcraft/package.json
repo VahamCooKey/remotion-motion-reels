@@ -1,0 +1,20 @@
+{
+  "name": "artcraft",
+  "version": "1.0.0",
+  "private": true,
+  "scripts": {
+    "icons": "node scripts/fetch-icons.mjs",
+    "start": "remotion studio src/index.ts",
+    "render": "remotion render src/index.ts ArtCraft-Reel-V3 out/artcraft.mp4",
+    "render:yt": "remotion render src/index.ts ArtCraft-Reel-V3-YT out/artcraft-yt.mp4",
+    "still": "remotion still src/index.ts ArtCraft-Reel-V3 out/still.png --frame=600",
+    "typecheck": "tsc --noEmit"
+  },
+  "dependencies": {
+    "@remotion/cli": "4.0.539",
+    "@studio/remotion-kit": "*",
+    "react": "19.2.3",
+    "react-dom": "19.2.3",
+    "remotion": "4.0.539"
+  }
+}
